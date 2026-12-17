@@ -59,6 +59,15 @@ struct FlightListView: View {
                 NavigationStack {
                     NewFlightView()
                         .navigationTitle("New Flight")
+                        .toolbar {
+                            ToolbarItem(placement: .navigationBarTrailing) {
+                                Button {
+                                    showNewSheet = false
+                                } label: {
+                                    Image(systemName: "xmark")
+                                }
+                            }
+                        }
                 }
             }
         }

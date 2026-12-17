@@ -17,6 +17,7 @@ struct RecordMapView: View {
     @Binding var navigationPath: [SelectedItem]
     
     @State var overlayHeight: CGFloat
+    let lineWidth: CGFloat = 3
     
     private let defaultCamera = MapCamera(
         centerCoordinate: CLLocationCoordinate2D(latitude: 39.8, longitude: -104.7),
@@ -41,14 +42,14 @@ struct RecordMapView: View {
                 }
                 if let route = flight.routeLine {
                     MapPolyline(coordinates: route, contourStyle: .geodesic)
-                        .stroke(flight.flightType?.color ?? .accentColor, lineWidth: 2)
+                        .stroke(flight.flightType?.color ?? .accentColor, lineWidth: lineWidth)
                 }
             }
             if case .airport(let airport) = navigationPath.last {
                 ForEach(airport.allFlights) { flight in
                     if let route = flight.routeLine {
                         MapPolyline(coordinates: route, contourStyle: .geodesic)
-                            .stroke(flight.flightType?.color ?? .accentColor, lineWidth: 2)
+                            .stroke(flight.flightType?.color ?? .accentColor, lineWidth: lineWidth)
                     }
                     if let loc = flight.origin?.location {
                         Annotation(flight.origin?.ident ?? "", coordinate: loc, anchor: .center) {
@@ -72,7 +73,7 @@ struct RecordMapView: View {
                 ForEach(aircraft.flights ?? []) { flight in
                     if let route = flight.routeLine {
                         MapPolyline(coordinates: route, contourStyle: .geodesic)
-                            .stroke(flight.flightType?.color ?? .accentColor, lineWidth: 2)
+                            .stroke(flight.flightType?.color ?? .accentColor, lineWidth: lineWidth)
                     }
                     if let loc = flight.origin?.location {
                         Annotation(flight.origin?.ident ?? "", coordinate: loc, anchor: .center) {
@@ -96,7 +97,7 @@ struct RecordMapView: View {
                 ForEach(person.flights ?? []) { flight in
                     if let route = flight.routeLine {
                         MapPolyline(coordinates: route, contourStyle: .geodesic)
-                            .stroke(flight.flightType?.color ?? .accentColor, lineWidth: 2)
+                            .stroke(flight.flightType?.color ?? .accentColor, lineWidth: lineWidth)
                     }
                     if let loc = flight.origin?.location {
                         Annotation(flight.origin?.ident ?? "", coordinate: loc, anchor: .center) {
@@ -120,7 +121,7 @@ struct RecordMapView: View {
                 ForEach(flights) { flight in
                     if let route = flight.simpleRoute {
                         MapPolyline(coordinates: route, contourStyle: .geodesic)
-                            .stroke(flight.flightType?.color ?? .accentColor, lineWidth: 2)
+                            .stroke(flight.flightType?.color ?? .accentColor, lineWidth: lineWidth)
                     }
                     if let loc = flight.origin?.location {
                         Annotation(flight.origin?.ident ?? "", coordinate: loc, anchor: .center) {

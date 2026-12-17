@@ -64,9 +64,15 @@ struct FlightDetailView: View {
                                     Text("(\(serialNumber))").font(.caption)
                                 }
                             }
-                            HStack(alignment: .firstTextBaseline) {
-                                Text(aircraft.manufacturer ?? "").font(.title)
-                                Text(aircraft.model ?? "").font(.body)
+                            ViewThatFits(in: .horizontal) {
+                                HStack(alignment: .firstTextBaseline) {
+                                    Text(aircraft.manufacturer ?? "").font(.title)
+                                    Text(aircraft.model ?? "").font(.body)
+                                }
+                                VStack(alignment: .leading) {
+                                    Text(aircraft.manufacturer ?? "").font(.title)
+                                    Text(aircraft.model ?? "").font(.body)
+                                }
                             }
                             Text("\(aircraft.flights?.count ?? 0) flights, \(aircraft.totalFlightTime.formatted(.number.precision(.fractionLength(2)))) hours").font(.caption)
                         }.listRowBackground(Color.viewBackground)
