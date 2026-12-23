@@ -7,7 +7,8 @@
 
 import Foundation
 import SwiftData
-
+import SwiftUI
+import UniformTypeIdentifiers
 
 @Model
 class Landing {
@@ -55,4 +56,20 @@ class Import: Equatable {
 
 class Record {
     
+}
+
+struct JSONFile: FileDocument {
+    static var readableContentTypes: [UTType] { [.json] }
+
+    var data: Data
+
+    init(data: Data) { self.data = data }
+
+    init(configuration: ReadConfiguration) throws {
+        data = configuration.file.regularFileContents ?? Data()
+    }
+
+    func fileWrapper(configuration: WriteConfiguration) throws -> FileWrapper {
+        FileWrapper(regularFileWithContents: data)
+    }
 }

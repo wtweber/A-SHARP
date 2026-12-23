@@ -403,6 +403,14 @@ enum FlightType: String, Codable {
         default: false
         }
     }
+    
+    var faString: String? {
+        switch self {
+        case .generalAviation: "General_Aviation"
+        case .airline: "Airline"
+        default: nil
+        }
+    }
 }
 
 enum AltChange: String, Codable {

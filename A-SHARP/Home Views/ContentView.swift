@@ -72,7 +72,7 @@ struct ContentView: View {
                 overlayHeight = horizontalClass == .compact ? windowSize.height * 0.3 : .infinity
             }
             .sheet(isPresented: $showMenu) {
-                EmptyView()
+                SettingsView()
             }
             .onChange(of: selectedItem) {
                 print(selectedItem)

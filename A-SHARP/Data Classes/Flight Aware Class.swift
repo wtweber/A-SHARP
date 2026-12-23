@@ -12,8 +12,12 @@ import SwiftUI
 struct FlightAwareFlightsResponce: Decodable {
     let flights: [Flight]
 }
-struct FlightAwareRawResponce: Decodable {
+struct FlightAwareRawResponce: Codable {
     let flights: [FlightAwareFlight]
+    
+    init (fromFlights flights: [Flight]) {
+        self.flights = flights.map({ FlightAwareFlight(fromFlight: $0) })
+    }
 }
 struct FlightAwarePositions: Decodable {
     let actualDistance: Int?
@@ -25,7 +29,7 @@ struct FlightAwarePositions: Decodable {
     }*/
 }
 
-struct FlightAwareFlight: Decodable, Identifiable, Equatable, Hashable {
+struct FlightAwareFlight: Codable, Identifiable, Equatable, Hashable {
     let id: UUID = UUID()
     
     func hash(into hasher: inout Hasher) {
@@ -128,9 +132,88 @@ struct FlightAwareFlight: Decodable, Identifiable, Equatable, Hashable {
         case operatorString = "operator"
         case origin, destination
     }
+    
+    init (fromFlight _flight: Flight) {
+        self.ident = _flight.ident ?? ""
+        self.faFlightId = _flight.faFlightId ?? ""
+        self.operatorString = _flight.operatorString
+        //self.atcIdent = _flight.atcIdent
+        //self.identIcao = _flight.identIcao
+        //self.identIata = _flight.identIata
+        
+        //self.operatorIcao = _flight.operatorIcao
+        //self.operatorIata = _flight.operatorIata
+        self.flightNumber = _flight.flightNumber
+        
+        //self.inboundFaFlightId = _flight.inboundFaFlightId
+        //self.codeshares = _flight.codeshares
+        //self.codesharesIata = _flight.codesharesIata
+        
+        //self.blocked = _flight.blocked
+        //self.diverted = _flight.diverted
+        //self.cancelled = _flight.cancelled
+        //self.positionOnly = _flight.positionOnly
+        
+        //self.departureDelay = _flight.departureDelay
+        //self.arrivalDelay = _flight.arrivalDelay
+        self.filedEte = _flight.filedEte
+        //self.progressPercent = _flight. progressPercent
+        //self.status = _flight.status
+        
+        //Filed Flight Data
+        self.routeDistance = _flight.routeDistance
+        self.filedAirspeed = _flight.filedAirspeed
+        //self.filedAltitude = _flight. filedAltitude
+        self.route = _flight.route
+        
+        //Actual Flight Data
+        self.actualDistance = _flight.actualDistance
+        //self.positions: [Position] = []
+        
+        //Gates and Baggage claim
+        //self.baggageClaim = _flight.baggageClaim
+        self.gateOrigin = _flight.gateOrigin
+        self.gateDestination = _flight.gateDestination
+        //self.terminalOrigin = _flight.terminalOrigin
+        //self.terminalDestination = _flight.terminalDestination
+        self.actualRunwayOff = _flight.actualRunwayOff
+        self.actualRunwayOn = _flight.actualRunwayOn
+        
+        self.type = _flight.flightType?.faString
+        
+        //Times
+        self.scheduledOut = _flight.scheduledOut
+        self.estimatedOut = _flight.estimatedOut
+        self.actualOut = _flight.actualOut
+        self.scheduledOff = _flight.scheduledOff
+        self.estimatedOff = _flight.estimatedOff
+        self.actualOff = _flight.actualOff
+        self.scheduledOn = _flight.scheduledOff
+        self.estimatedOn = _flight.estimatedOn
+        self.actualOn = _flight.actualOn
+        self.scheduledIn = _flight.scheduledIn
+        self.estimatedIn = _flight.estimatedIn
+        self.actualIn = _flight.actualIn
+        
+        //self.foresightPredictionsAvailable = _flight.foresightPredictionsAvailable
+        
+        //Aircraft Data
+        self.registration = _flight.aircraft?.registration
+        self.aircraftType = _flight.aircraft?.icaoCode
+        //self.seatsCabinBusiness = _flight.aircraft?.seatsCabinBusiness
+        //self.seatsCabinCoach = _flight.aircraft?.seatsCabinCoach
+        //self.seatsCabinFirst = _flight.aircraft?.seatsCabinFirst
+        
+        if let ap = _flight.destination {
+            self.destination = FlightAwareAirport(code: ap.ident, codeIcao: ap.icao, codeIata: ap.iata, codeLid: ap.localCode, timezone: ap.timeZoneString, name: ap.name, city: ap.city)
+        }
+        if let ap = _flight.origin {
+            self.origin = FlightAwareAirport(code: ap.ident, codeIcao: ap.icao, codeIata: ap.iata, codeLid: ap.localCode, timezone: ap.timeZoneString, name: ap.name, city: ap.city)
+        }
+    }
 }
 
-struct FlightAwareAirport: Decodable {  //FlightAirportRef: Information for this flight's destination airport.
+struct FlightAwareAirport: Codable {  //FlightAirportRef: Information for this flight's destination airport.
     var code: String? //ICAO/IATA/LID code or string indicating the location where tracking of the flight began/ended for position-only flights.
     var codeIcao: String?  //ICAO code
     var codeIata: String? //IATA code
@@ -153,7 +236,7 @@ struct FlightAwareAirport: Decodable {  //FlightAirportRef: Information for this
     }
     
     var dataAirport: Airport {
-        var airport = Airport()
+        let airport = Airport()
         airport.icao = self.codeIcao
         airport.iata = self.codeIata
         airport.name = self.name
