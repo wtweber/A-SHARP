@@ -771,6 +771,20 @@ enum FlightFilter: Hashable {
 enum Seat: String, CaseIterable  {
     case capt
     case fo
+    
+    var milTitle: String {
+        switch self {
+        case .capt: "Aircraft Commander"
+        case .fo: "Copilot"
+        }
+    }
+    
+    var airlineTitle: String {
+        switch self {
+        case .capt: "Captain"
+        case .fo: "First Officer"
+        }
+    }
 }
 
 enum Role: String, CaseIterable {

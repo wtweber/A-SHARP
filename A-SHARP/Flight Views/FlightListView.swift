@@ -18,6 +18,7 @@ struct FlightListView: View {
     
     @Binding var navigationPath: [SelectedItem]
     @State var showNewSheet: Bool = false
+    @State var showFlightAware: Bool = false
     
     var body: some View {
         NavigationStack(path: $navigationPath) {
@@ -26,7 +27,15 @@ struct FlightListView: View {
                     Text("Flights")
                         .font(.system(size: 34, weight: .bold, design: .default))
                     Spacer()
-                    Button { showNewSheet.toggle()
+                    Menu {
+                        Button { showNewSheet.toggle()
+                        } label: {
+                            Label("New Flight", systemImage: "plus")
+                        }
+                        Button { showFlightAware.toggle()
+                        } label: {
+                            Label("Flight Aware Lookup", systemImage: "magnifyingglass")
+                        }
                     } label: {
                         Image(systemName: "plus")
                             .font(.system(size: 17, weight: .semibold))
@@ -55,9 +64,24 @@ struct FlightListView: View {
             }
             
             .toolbar(.hidden, for: .navigationBar)
+            .sheet(isPresented: $showFlightAware) {
+                NavigationStack {
+                    NewFlightAwareFlightView()
+                        .navigationTitle("Flight Aware Lookup")
+                        .toolbar {
+                            ToolbarItem(placement: .navigationBarTrailing) {
+                                Button {
+                                    showNewSheet = false
+                                } label: {
+                                    Image(systemName: "xmark")
+                                }
+                            }
+                        }
+                }
+            }
             .sheet(isPresented: $showNewSheet) {
                 NavigationStack {
-                    NewFlightView()
+                    NewManualFlightView()
                         .navigationTitle("New Flight")
                         .toolbar {
                             ToolbarItem(placement: .navigationBarTrailing) {
@@ -72,4 +96,16 @@ struct FlightListView: View {
             }
         }
     }
+}
+
+
+enum NewFlightType: ExpressibleByBooleanLiteral {
+    case manual
+    case flightAware
+    case none
+    
+    init(booleanLiteral value: Bool) {
+        self = value ? .manual : .none
+    }
+    
 }

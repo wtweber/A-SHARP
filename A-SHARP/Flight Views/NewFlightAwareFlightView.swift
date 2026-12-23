@@ -7,7 +7,7 @@
 
 import SwiftUI
 
-struct NewFlightView: View {
+struct NewFlightAwareFlightView: View {
     @AppStorage("defaultOperator") private var defaultOperator: String = "UAL2769"
     @AppStorage("defaultSeat") private var defaultSeat: Seat = .capt
     //@AppStorage("defaultRole") private var defaultRole: Role = .pm
@@ -147,7 +147,7 @@ struct NewFlightView: View {
 }
 
 #Preview {
-    NewFlightView()
+    NewFlightAwareFlightView()
 }
 
 
